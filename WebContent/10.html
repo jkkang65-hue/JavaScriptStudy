@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=EUC-KR">
+<title>Insert title here</title>
+
+<!-- <script src="http//code.jquery.com/jquery-1.11.0.min.js"></script> -->
+<script src="./js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript">
+
+	$(document).ready(function () {
+		$('#all-check').change(function () {
+			if (this.checked) {
+				$('#check-item').children().prop('checked', true);
+			}
+			else {
+				$('#check-item').children().prop('checked', false);
+			}
+				
+		});
+		
+		
+	});
+
+		
+			
+</script>
+
+
+</head>
+<body>
+
+	<input type='checkbox' id='all-check' /><label>All</label>
+	<div id='check-item'>
+		<input type='checkbox' /><label>A Option</label>
+		<input type='checkbox' /><label>B Option</label>
+		<input type='checkbox' /><label>C Option</label>
+	</div>
+	
+
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=EUC-KR">
+<title>Insert title here</title>
+
+<style>
+	* { margin: 0px; padding: 0px }
+	
+	div
+	{
+		margin: 5px; padding: 3px;
+		border: 3px solid black;
+		border-radius: 10px;
+	}
+</style>
+
+<!-- <script src="http//code.jquery.com/jquery-1.11.0.min.js"></script> -->
+<script src="./js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript">
+
+
+/* $(document).ready(function () {
+	$('div').click(function () {
+		var header = $('h1', this).text();
+		var paragraph = $('p', this).text();
+		
+		alert('header : ' + header + '\n' + 'paragraph : ' + paragraph);
+	});
+	
+}); */
+
+$(document).ready(function () {
+	$('div').click(function () {
+		var header = $(this).find('h1').text();
+		var paragraph = $(this).find('p').text();
+		
+		alert('header : ' + header + '\n' + 'paragraph : ' + paragraph);		
+	});
+	
+});
+
+		
+			
+</script>
+
+
+</head>
+<body>
+
+	<div>
+		<h1>Header 1</h1>
+		<p>Paragraph</p>
+	</div>
+	<div>
+		<h1>Header 2</h1>
+		<p>Paragraph</p>
+	</div>
+	<div>
+		<h1>Header 3</h1>
+		<p>Paragraph</p>
+	</div>
+
+</body>
+</html>

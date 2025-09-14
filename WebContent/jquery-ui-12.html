@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=EUC-KR">
+<title>jQuery UI Basic</title>
+
+<!-- 	<link rel='stylesheet' href='./js/jquery-ui-1.10.4.custom/css/ui-lightness/jquery-ui-1.10.4.custom.css' type="text/css" /> -->
+		<link rel='stylesheet' href='./js/jquery-ui-themes-1.11.0/themes/ui-lightness/jquery-ui.css' type="text/css" />
+	
+	
+<style>
+ 	body { font-size: 62.5% }	 
+ 	h1 { text-align: center; } 
+ 	input[type="text"], label {
+ 		margin-bottom: 12px; 
+		padding: .4em; 
+ 		width: 95%; 
+ 	} 
+	
+</style>
+
+
+<!-- <script src="./js/jquery-ui-1.10.4.custom/js/jquery-1.10.2.js"></script> -->
+<!-- <script src="./js/jquery-ui-1.10.4.custom/js/jquery-ui-1.10.4.custom.js"></script> -->
+
+<script src="./js/jquery-1.11.1.js"></script>
+<script src="./js/jquery-ui-1.11.0.custom/jquery-ui.js"></script>
+
+
+
+
+<script>
+
+	$(document).ready(function () {
+		// 이벤트를 연결합니다.
+		$('#open-button').click(function () {
+ 			$('#dialog').dialog('open');
+		});
+	
+		// jQuery UI Dialog plugin
+		$('#dialog').dialog({
+			autoOpen: false,
+			buttons: {
+				submit: function () {
+					var eventName = $('#event-name').val();
+					var eventDate = $('#event-date').val();
+					
+					// 출력합니다.
+					$('<h1></h1>').html(eventName + ' : ' + eventDate).appendTo('#output');
+					
+					// 다이얼로그를 닫습니다.
+					$('#event-name').val('');
+					$('#event-date').val('');
+					
+					$('#dialog').dialog('close');
+					
+				},
+				reset: function () {
+					$('#event-name').val('');
+					$('#event-date').val('');
+				},
+				cancel: function () {
+					$('#event-name').val('');
+					$('#event-date').val('');
+					
+					$('#dialog').dialog('close');
+				}
+				
+			},
+			modal: true
+		});
+		
+		// jQuery UI DatePicker plugin
+		$('#event-date').datepicker({
+			dateFormat: 'yy년 mm월 dd일',
+			numberOfMonths: 3
+		});
+	
+	});
+	
+
+</script>
+
+</head>
+<body>
+
+	<h1 id='open-button'>일정 생성</h1>
+	<hr>
+	<div id='output'></div>
+	<!-- 다이얼로그 -->
+	<div id='dialog' title='JQuery UI Dialog'>
+		<h1>Hello jQuery UI .. !</h1>
+		<label for='event-name'>일정 이름</label>
+		<input id='event-name' type='text'>
+		<label for='event-date'>날짜</label>
+		<input id='event-date' type='text'>
+	</div>
+
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=EUC-KR">
+<title>Insert title here</title>
+
+<script type="text/javascript">
+	window.onload = function() {
+		var buttonA = document.getElementById('button-a');
+		var buttonB = document.getElementById('button-b');
+		
+		var counterA = document.getElementById('counter-a');
+		var counterB = document.getElementById('counter-b');
+		
+		// 이벤트를 연결
+		buttonA.onclick = function() {
+			counterA.innerHTML = Number(counterA.innerHTML) + 1;
+		};
+		buttonB.onclick = function() {
+			counterB.innerHTML = Number(counterB.innerHTML) + 1;
+			buttonA.onclick();
+		};
+		
+	};
+
+
+</script>
+
+
+
+
+
+</head>
+<body>
+
+<button id='button-a'>ButtonA</button>
+<button id='button-b'>ButtonB</button>
+<h1>Button A - <span id='counter-a'>0</span></h1>
+<h1>Button B - <span id='counter-b'>0</span></h1>
+
+
+</body>
+</html>
